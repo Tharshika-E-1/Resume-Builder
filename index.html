@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-file-alt"></i> Interactive Resume Builder</h1>
+            <p>Create your professional resume in real-time</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="form-container">
+                    <h2>Build Your Resume</h2>
+                    
+                    <form id="resumeForm">
+                        <!-- Personal Information -->
+                        <div class="form-group">
+                            <label for="fullName">
+                                <i class="fas fa-user"></i>
+                                Full Name *
+                            </label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Email *
+                                </label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i>
+                                    Phone Number *
+                                </label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Location
+                            </label>
+                            <input type="text" id="location" name="location" placeholder="City, State">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileSummary">
+                                <i class="fas fa-align-left"></i>
+                                Profile Summary *
+                            </label>
+                            <textarea id="profileSummary" name="profileSummary" rows="4" placeholder="Brief description of your professional background and goals" required></textarea>
+                        </div>
+
+                        <!-- Skills Section -->
+                        <div class="section-header">
+                            <h3><i class="fas fa-cogs"></i> Skills</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skillInput">Add Skills</label>
+                            <div class="skill-input-container">
+                                <input type="text" id="skillInput" placeholder="Type a skill and press Enter">
+                                <button type="button" id="addSkillBtn" class="add-btn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div id="skillsList" class="skills-list"></div>
+                        </div>
+
+                        <!-- Education Section -->
+                        <div class="section-header">
+                            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                            <button type="button" id="addEducationBtn" class="add-section-btn">
+                                <i class="fas fa-plus"></i> Add Education
+                            </button>
+                        </div>
+                        <div id="educationContainer" class="dynamic-container"></div>
+
+                        <!-- Experience Section -->
+                        <div class="section-header">
+                            <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                            <button type="button" id="addExperienceBtn" class="add-section-btn">
+                                <i class="fas fa-plus"></i> Add Experience
+                            </button>
+                        </div>
+                        <div id="experienceContainer" class="dynamic-container"></div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" id="clearFormBtn" class="clear-btn">
+                                <i class="fas fa-trash"></i> Clear Form
+                            </button>
+                            <button type="button" id="downloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download PDF
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Resume Preview Section -->
+            <div class="preview-section">
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <h2>Live Preview</h2>
+                        <div class="preview-actions">
+                            <button id="togglePreview" class="toggle-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-preview" id="resumePreview">
+                        <div class="resume-header">
+                            <h1 id="previewName">Your Name</h1>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span id="previewEmail">your.email@example.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span id="previewPhone">+1 (555) 123-4567</span>
+                                </div>
+                                <div class="contact-item" id="previewLocationContainer">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="previewLocation"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section" id="summarySection">
+                            <h2>Professional Summary</h2>
+                            <p id="previewSummary">Your professional summary will appear here...</p>
+                        </div>
+
+                        <div class="resume-section" id="skillsSection">
+                            <h2>Skills</h2>
+                            <div class="skills-grid" id="previewSkills"></div>
+                        </div>
+
+                        <div class="resume-section" id="experienceSection">
+                            <h2>Work Experience</h2>
+                            <div id="previewExperience"></div>
+                        </div>
+
+                        <div class="resume-section" id="educationSection">
+                            <h2>Education</h2>
+                            <div id="previewEducation"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
